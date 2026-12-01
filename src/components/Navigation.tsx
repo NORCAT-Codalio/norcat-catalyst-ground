@@ -41,7 +41,8 @@ const servicesItems: MenuEntry[] = [
 const insightsItems: MenuEntry[] = [
   { name: 'Success Stories', href: '/insights/success-stories', icon: Star, description: 'Founder journeys and case studies from the portfolio.' },
   { name: 'News', href: '/insights/news', icon: Newspaper, description: 'Latest funding rounds, partnerships, and ecosystem announcements.' },
-  { name: 'Impact', href: '/impact', icon: BarChart3, description: 'The numbers behind the innovation happening across the ecosystem.' },
+  // TEMP: Impact page hidden from navigation - restore by uncommenting.
+  // { name: 'Impact', href: '/impact', icon: BarChart3, description: 'The numbers behind the innovation happening across the ecosystem.' },
 ];
 
 
@@ -395,7 +396,7 @@ export function Navigation() {
                     </div>
 
                     {/* Items grid */}
-                    <div className="col-span-12 lg:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-1">
+                    <div className="col-span-12 lg:col-span-5 grid grid-cols-1 md:grid-cols-2 gap-1">
                       {menu.items.map((item) => {
                         const ItemIcon = item.icon;
                         return (
@@ -421,10 +422,10 @@ export function Navigation() {
                     </div>
 
                     {/* Featured CTA card */}
-                    <div className="col-span-12 lg:col-span-3">
+                    <div className="col-span-12 lg:col-span-4">
                       <Link
                         to={menu.featured.href}
-                        className="group block h-full rounded-2xl p-6 relative overflow-hidden border border-white/20 text-white transition-all hover:scale-[1.02]"
+                        className="group flex h-full flex-col justify-center rounded-2xl p-8 relative overflow-hidden border border-white/20 text-white transition-all hover:scale-[1.02]"
                         style={{
                           background: 'linear-gradient(135deg, #003da5 0%, #00b398 100%)',
                           boxShadow: '0 12px 32px -8px hsla(168,100%,35%,0.45)',
@@ -435,16 +436,16 @@ export function Navigation() {
                           style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%)' }}
                         />
                         <div className="relative">
-                          <div className="text-[10px] font-semibold tracking-[0.22em] uppercase text-white/80 mb-3">
+                          <div className="text-[11px] font-semibold tracking-[0.22em] uppercase text-white/80 mb-4">
                             Featured
                           </div>
-                          <h4 className="text-lg font-bold leading-tight mb-2">
+                          <h4 className="text-2xl font-bold leading-tight mb-3">
                             {menu.featured.title}
                           </h4>
-                          <p className="text-sm text-white/85 leading-snug mb-6">
+                          <p className="text-base text-white/85 leading-relaxed mb-8">
                             {menu.featured.body}
                           </p>
-                          <div className="inline-flex items-center gap-1.5 text-sm font-semibold border-b border-white/40 pb-0.5 group-hover:border-white transition-colors">
+                          <div className="inline-flex items-center gap-1.5 text-base font-semibold border-b border-white/40 pb-0.5 group-hover:border-white transition-colors">
                             {menu.featured.cta}
                             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                           </div>

@@ -25,7 +25,8 @@ const footerLinks = {
   insights: [
     { name: 'News', href: '/insights/news' },
     { name: 'Events', href: '/events' },
-    { name: 'Impact', href: '/impact' },
+    // TEMP: Impact page hidden - restore by uncommenting.
+    // { name: 'Impact', href: '/impact' },
     { name: 'Success Stories', href: '/insights/success-stories' },
   ],
   company: [
