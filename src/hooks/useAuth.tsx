@@ -160,13 +160,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signUp = async (email: string, password: string, fullName: string, inviteCode: string) => {
     // First validate the invite code
-    const { data: invite, error: inviteError } = await supabase
-      .from('invites')
-      .select('*')
-      .eq('invite_code', inviteCode)
-      .eq('email', email.toLowerCase())
-      .eq('used', false)
-      .maybeSingle();
+    const { data: inviteRows, error: inviteError } = await supabase.rpc('validate_invite', {
+      _code: inviteCode,
+      _email: email.toLowerCase(),
+    });
+    const invite = inviteRows?.[0];
 
     if (inviteError || !invite) {
       return { error: new Error('Invalid or expired invite code. Please contact your administrator.') };

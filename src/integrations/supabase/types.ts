@@ -714,6 +714,13 @@ export type Database = {
       }
       is_approved_user: { Args: { _user_id: string }; Returns: boolean }
       is_mentor: { Args: { _user_id: string }; Returns: boolean }
+      validate_invite: {
+        Args: { _code: string; _email: string }
+        Returns: {
+          expires_at: string
+          id: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "client" | "mentor"
