@@ -1,3 +1,4 @@
+import { LanguageToggle } from './LanguageToggle';
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -201,10 +202,13 @@ export function Navigation() {
             <Globe className="h-3 w-3" />
             norcat.org
           </a>
-          <a href="tel:7055218324" className="flex items-center gap-1.5 hover:text-white transition-colors">
-            <Phone className="h-3 w-3" />
-            705-521-8324
-          </a>
+          <div className="flex items-center gap-4">
+            <a href="tel:7055218324" className="flex items-center gap-1.5 hover:text-white transition-colors">
+              <Phone className="h-3 w-3" />
+              705-521-8324
+            </a>
+            <LanguageToggle />
+          </div>
         </div>
       </div>
 
